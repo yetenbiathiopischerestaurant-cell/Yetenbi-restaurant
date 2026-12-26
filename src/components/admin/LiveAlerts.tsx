@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useAdminText } from "@/components/admin/AdminLang";
 import { ONLINE_ORDERING } from "@/lib/features";
+import { titleWithCount } from "@/lib/tab-title";
 
 /*
   Live alerts for the team: checks every 10 seconds; on a new order or reservation request (owner) or a newly
@@ -41,8 +42,7 @@ const write = (k: string, v: string) => {
 
 /** "(2) Bestellungen | Yetenbi" while something is waiting; only writes when the text actually changes. */
 function applyTitle(n: number) {
-  const base = document.title.replace(/^\(\d+\)\s*/, "");
-  const next = n > 0 ? `(${n}) ${base}` : base;
+  const next = titleWithCount(document.title, n);
   if (document.title !== next) document.title = next;
 }
 
