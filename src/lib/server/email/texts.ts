@@ -6,7 +6,7 @@ import type { Reservation } from "../reservations";
 // The wording of the guest emails in German, English and Amharic.
 // Emails to the team are German only and written in reservation-emails.ts / order-emails.ts.
 
-export type ReservationEmailKind = "received" | "confirmed" | "declined" | "cancelled";
+export type ReservationEmailKind = "confirmed" | "declined" | "cancelled";
 
 export const reservationTexts: Record<
   Locale,
@@ -19,10 +19,6 @@ export const reservationTexts: Record<
   }
 > = {
   de: {
-    received: {
-      subject: (reservation) => `Eure Anfrage bei Yetenbi (${reservation.reference})`,
-      intro: "danke für eure Anfrage. Sie ist bei uns angekommen, wir melden uns, sobald der Tisch fest ist.",
-    },
     confirmed: {
       subject: (reservation) => `Bestätigt: euer Tisch bei Yetenbi (${reservation.reference})`,
       intro: "euer Tisch ist reserviert. Wir freuen uns auf euch! Im Anhang findet ihr einen Kalendereintrag.",
@@ -48,10 +44,6 @@ export const reservationTexts: Record<
     },
   },
   en: {
-    received: {
-      subject: (reservation) => `Your request at Yetenbi (${reservation.reference})`,
-      intro: "thank you for your request. It has reached us, and we'll be in touch as soon as your table is set.",
-    },
     confirmed: {
       subject: (reservation) => `Confirmed: your table at Yetenbi (${reservation.reference})`,
       intro: "your table is booked. We look forward to seeing you! A calendar entry is attached.",
@@ -76,10 +68,6 @@ export const reservationTexts: Record<
     },
   },
   am: {
-    received: {
-      subject: (reservation) => `ጥያቄዎ ደርሶናል – Yetenbi (${reservation.reference})`,
-      intro: "ስለ ጥያቄዎ እናመሰግናለን። ደርሶናል፤ ቦታው ሲዘጋጅ እናሳውቅዎታለን።",
-    },
     confirmed: {
       subject: (reservation) => `ተረጋግጧል፦ ቦታዎ በYetenbi (${reservation.reference})`,
       intro: "ቦታዎ ተይዟል። በጉጉት እንጠብቅዎታለን! የቀን መቁጠሪያ ፋይል ተያይዟል።",

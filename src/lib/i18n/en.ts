@@ -225,7 +225,8 @@ export const en: Dict = {
       busy: "You already have several open requests. We'll be in touch soon.",
     },
     sentTitle: "Thank you, we've got your request.",
-    sentText: (email: string) => `We've sent a receipt to ${email} and will confirm as soon as your table is set.`,
+    sentText: (email: string) =>
+      `We're checking your request. You'll get an email at ${email} as soon as we confirm or decline it.`,
     sentRef: "Your reference",
     waTitle: "Almost done.",
     waText: "Send the prepared message in WhatsApp. We'll reply with a confirmation.",

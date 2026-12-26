@@ -200,7 +200,7 @@ export const am: Dict = {
       busy: "ብዙ ክፍት ጥያቄዎች አሉዎት። በቅርቡ እናገኝዎታለን።",
     },
     sentTitle: "እናመሰግናለን፣ ጥያቄዎ ደርሶናል።",
-    sentText: (email: string) => `ወደ ${email} ማረጋገጫ ልከናል፤ ቦታው ሲዘጋጅ እናሳውቅዎታለን።`,
+    sentText: (email: string) => `ጥያቄዎን እየተመለከትን ነው። ስናረጋግጥ ወይም መቀበል ካልቻልን ወደ ${email} ኢሜይል እንልክልዎታለን።`,
     sentRef: "ቁጥርዎ",
     waTitle: "ሊጠናቀቅ ነው።",
     waText: "የተዘጋጀውን መልእክት በWhatsApp ይላኩ። ማረጋገጫ እንልክልዎታለን።",

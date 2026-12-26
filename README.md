@@ -53,10 +53,11 @@ holds the place and the message, never guest data, tokens or cookies. Details st
 ## Reservations
 
 - Guests book on the page with an account whose email is confirmed (signed-out visitors see a sign-in box); requests
-  are stored in Neon Postgres (Frankfurt) as *pending*. The receipt goes to the account's address.
+  are stored in Neon Postgres (Frankfurt) as *pending*. The guest gets no email at this point.
 - The team signs in at **/login** with an owner account and lands in **/admin**, where they accept or decline each request
   (optionally with a message), enter phone bookings and set closed days.
-- Emails (receipt, confirmation with calendar file, decline; plus a notification to the restaurant) are sent once
+- Emails (one to the guest when the request is accepted, with a calendar file, or declined, sent to the account's
+  address; plus a notification to the restaurant for each request) are sent once
   `GMAIL_USER`, `GMAIL_APP_PASSWORD` and `RESERVATION_NOTIFY_EMAIL` are set (see `.env.example`).
 - Reservations older than 180 days are deleted daily (`/api/cron/cleanup`, Vercel Cron, `CRON_SECRET`).
 - Without `DATABASE_URL` the form falls back to a prepared WhatsApp message.

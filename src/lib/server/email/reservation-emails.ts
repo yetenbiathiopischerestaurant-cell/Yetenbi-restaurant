@@ -34,7 +34,7 @@ function preorderBlock(reservation: Reservation, locale: Locale) {
   return html;
 }
 
-/** Booking received / confirmed / declined / cancelled by the restaurant, to the guest in the language they booked in. */
+/** Booking confirmed / declined / cancelled by the restaurant, to the guest in the language they booked in. */
 export async function sendGuestEmail(kind: ReservationEmailKind, reservation: Reservation, origin = siteUrl()) {
   // Bookings the team enters for phone callers may have no email address.
   if (!isMailerConfigured() || !reservation.email) return;
@@ -51,7 +51,7 @@ export async function sendGuestEmail(kind: ReservationEmailKind, reservation: Re
   ]);
   body += preorderBlock(reservation, reservation.locale);
   if (reservation.staffNote) body += quote(reservation.staffNote, text.staffNote);
-  if (kind !== "declined" && kind !== "cancelled") {
+  if (kind === "confirmed") {
     body += `<p style="margin:18px 0 0;font-size:14px">${textLink(cancelUrl(origin, reservation.reference), text.cancel)}</p>`;
   }
   body += paragraph(text.outro, "margin-top:22px;color:#b9ab92");

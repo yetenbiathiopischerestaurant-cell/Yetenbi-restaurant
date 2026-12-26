@@ -230,7 +230,7 @@ export const de = {
     },
     sentTitle: "Danke, die Anfrage ist da.",
     sentText: (email: string) =>
-      `Wir haben euch eine Bestätigung des Eingangs an ${email} geschickt und melden uns, sobald der Tisch fest ist.`,
+      `Wir prüfen eure Anfrage. Sobald wir sie bestätigen oder absagen, bekommt ihr eine E-Mail an ${email}.`,
     sentRef: "Eure Nummer",
     waTitle: "Fast geschafft.",
     waText: "Sendet die vorbereitete Nachricht in WhatsApp ab. Wir melden uns mit einer Bestätigung.",

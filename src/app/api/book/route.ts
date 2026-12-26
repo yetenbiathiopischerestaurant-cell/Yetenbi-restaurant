@@ -2,7 +2,7 @@ import { after } from "next/server";
 import { validateBooking, type BookingRequest } from "@/lib/booking";
 import { LOCALES, type Locale } from "@/lib/i18n";
 import { hasDatabase } from "@/lib/server/db";
-import { notifyRestaurant, sendGuestEmail } from "@/lib/server/email";
+import { notifyRestaurant } from "@/lib/server/email";
 import { createReservation, recentCount } from "@/lib/server/reservations";
 import { upcomingClosures } from "@/lib/server/closures";
 import { getCurrentUser } from "@/lib/server/auth";
@@ -14,8 +14,9 @@ import { preorderFrom } from "@/lib/menu";
 
 /*
   Reservation requests from the website, from signed-in guests with a confirmed email address only (like online
-  orders). A valid request is stored as "pending", the guest gets a receipt and the restaurant a notification; the
-  owner accepts or declines it in /admin. The receipt goes to the account's address, not to one typed into the form.
+  orders). A valid request is stored as "pending" and the restaurant gets a notification. The guest gets no email
+  yet, only one when the owner accepts or declines it in /admin; it goes to the account's address, not to one typed
+  into the form.
   Without a database the form falls back to WhatsApp (the client sees 503 "unavailable").
 */
 export async function POST(request: Request) {
@@ -69,10 +70,7 @@ export async function POST(request: Request) {
       : [];
   const reservation = await createReservation(clean, locale, { userId: me.id, preorder });
   const origin = new URL(request.url).origin;
-  after(async () => {
-    await notifyRestaurant(reservation, origin);
-    await sendGuestEmail("received", reservation, origin);
-  });
+  after(() => notifyRestaurant(reservation, origin));
 
   return Response.json({ reference: reservation.reference }, { status: 201 });
 }
